@@ -9,10 +9,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install Gradle on Runner
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install System Gradle
         run: sudo apt-get update && sudo apt-get install -y gradle
-      - name: Build Android App Module
-        run: gradle :app:assembleDebug
+      - name: Build Debug APK
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
