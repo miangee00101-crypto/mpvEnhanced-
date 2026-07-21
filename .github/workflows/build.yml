@@ -11,8 +11,8 @@ jobs:
           java-version: '17'
       - name: Install Gradle on Runner
         run: sudo apt-get update && sudo apt-get install -y gradle
-      - name: Build with System Gradle
-        run: gradle assembleDebug
+      - name: Build Android App Module
+        run: gradle :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
