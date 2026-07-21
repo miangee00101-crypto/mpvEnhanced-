@@ -5,9 +5,9 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.serialization")
-    id("com.google.devtools.ksp")
-    id("androidx.room")
-    id("com.mikepenz.aboutlibraries.plugin")
+    id("com.google.devtools.ksp") version "1.9.0-1.0.13"
+    id("androidx.room") version "2.6.1"
+    id("com.mikepenz.aboutlibraries.plugin") version "11.2.2"
 }
 
 android {
