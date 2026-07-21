@@ -22,3 +22,7 @@ android {
         versionName = "1.2.7"
     }
 }
+
+room {
+    schemaDirectory("$projectDir/schemas")
+}
