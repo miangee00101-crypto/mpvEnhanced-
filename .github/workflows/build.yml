@@ -9,12 +9,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Generate Gradle Wrapper
-        run: gradle wrapper --gradle-version 8.5
-      - name: Build with Gradle
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - name: Install Gradle on Runner
+        run: sudo apt-get update && sudo apt-get install -y gradle
+      - name: Build with System Gradle
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
